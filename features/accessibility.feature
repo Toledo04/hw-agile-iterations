@@ -77,3 +77,22 @@ Scenario: Bills page search results
     And I press "Search"
     Then I should see "Clean Water Act"
     And the page should be axe clean
+
+@a11y
+Scenario: A saved bill page
+    Given congress.gov returns a bill titled "Clean Water Act"
+    And congress.gov provides details and a summary for the bill
+    When I visit the bills page
+    And I press "Save"
+    Then I should see "A test bill summary."
+    And the page should be axe clean
+
+@a11y
+Scenario: The saved bills page
+    Given congress.gov returns a bill titled "Clean Water Act"
+    And congress.gov provides details and a summary for the bill
+    When I visit the bills page
+    And I press "Save"
+    And I follow "Saved bills"
+    Then I should see "Clean Water Act"
+    And the page should be axe clean
