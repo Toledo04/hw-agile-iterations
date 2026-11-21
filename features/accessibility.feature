@@ -67,3 +67,13 @@ Scenario: The New News Article Form
     When I open the new news article form for "Barbara Lee"
     Then I should see "Title"
     And the page should be axe clean
+
+@a11y
+Scenario: Bills page search results
+    Given congress.gov returns a bill titled "Clean Water Act"
+    When I visit the bills page
+    And I fill in "Congress" with "119"
+    And I select "HR" from "Bill type"
+    And I press "Search"
+    Then I should see "Clean Water Act"
+    And the page should be axe clean

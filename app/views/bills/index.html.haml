@@ -15,7 +15,7 @@
                  class: 'form-select'
     .col-auto.align-self-end
       = f.submit 'Search', name: nil, class: 'btn btn-primary'
-      = link_to 'Saved bills', saved_bills_path, class: 'btn btn-outline-primary ms-2'
+      = link_to 'Saved bills', saved_bills_path, class: 'btn btn-primary ms-2'
 
   - if @error
     .alert.alert-danger{ role: 'alert' }= @error
