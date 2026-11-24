@@ -85,6 +85,7 @@ group :development, :test do
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
   gem 'rspec-rails'
+  gem 'webmock' # stub external APIs (Currents, congress.gov) in specs
   gem "selenium-webdriver"
 
   # Linting Utilities
