@@ -12,7 +12,7 @@ All but the last step of this setup process should be done by _each_ member of t
 
 4. Check the configuration of our provided _linters_ ---programs that check your source code for common errors and potential issues related to coding style. These are run when you add or modify code to the codebase and serve as an early warning that you need to fix stuff.
 
-5. Setup credentials management. The maps API used by the app requires API keys, and these should be stored in a secure way that makes them available to each developer, to Heroku for deployment, and to the CI environment in the team's shared repo.
+5. Setup credentials management. The maps API used by the app requires API keys, and these should be stored in a secure way that makes them available to each developer, to the deployment platform, and to the CI environment in the team's shared repo.
 
 6. Finally, in the team's shared repo, setup continuous integration (CI) so that tests run each time you push code. Note that this is in addition to each developer regularly running tests as they develop. Particularly after merges of pull requests, CI provides a clear layer of confidence that you haven't broken something.
 
@@ -23,7 +23,7 @@ Here goes.
 
 ## Starter Code Repo
 
-The started repo is [`saasbook/hw-agile-iterations`][repo] on GitHub. If you are working individually, or doing the assignment on your own, you should first [make your own copy][template_url], then clone that repo.
+The starter repo is [`saasbook/hw-agile-iterations`][repo] on GitHub. If you are working individually, or doing the assignment on your own, you should first [make your own copy][template_url], then clone that repo.
 
 [repo]: https://github.com/saasbook/hw-agile-iterations
 [template_url]: https://github.com/new?template_name=hw-agile-iterations&template_owner=saasbook
@@ -37,34 +37,38 @@ git clone git@github.com:saasbook/hw-agile-iterations.git actionmap
 
 ## Initial Setup (Do now)
 
-Similarly to previous CHIPS, your team has been added to a `fa25-chips-10.5-<xx>` repo where the `<xx>` is replaced by your team's number. What's different this time around is that instead of only one member being in charge of making PRs to the repo, you will all be responsible for maintaining the repo together. Start by cloning in the repo using:
+**This is a group assignment. You should have been provided a team repo from which to clone.**
 
- ```sh
- git clone git@github.com:cs169/fa25-chips-10.5-<xx>.git actionmap
- ```
+Similarly to previous CHIPS, your team has been added to a `fa26-team-XX-chip-10.5` repo where the `XX` is replaced by your team's number. What's different this time around is that instead of only one member being in charge of making PRs to the repo, you will all be responsible for maintaining the repo together.
 
-You may notice, this is an empty repo. Uh, oh! Let's add an `upstream` remote to fetch the starter code. Having an `upstream` remote in git allows us to easily pull in code from a "parent" like repository in case it changes.
+1. Clone your team's repo with the [GitHub CLI](https://cli.github.com):
 
-```sh
-cd actionmap
-git remote add upstream git@github.com:saasbook/hw-agile-iterations.git
-```
+   ```sh
+   gh repo clone cs169/fa26-team-XX-chip-10.5
+   ```
 
-*Note:* This step adds the remote only to your local checkout. **Each** team member will want to have an upstream remote if they want to pull in changes.
+   You may notice, this is an empty repo. Uh, oh!
 
-Now, let's sync the changes and push them to our team's repository. This only needs to be done once per team.
+2. Add an `upstream` remote to fetch the starter code. Having an `upstream` remote in git allows us to easily pull in code from a "parent" like repository in case it changes.
 
-```sh
-cd actionmap
-git status
-# verify you are on main and it is empty.
-git checkout
-git fetch upstream
-git pull upstream/main
-git push origin main
-```
+   ```sh
+   cd fa26-team-XX-chip-10.5
+   git remote add upstream git@github.com:saasbook/hw-agile-iterations.git
+   ```
 
-_Ideally_, we'd make a separate branch, then a pull request, then merge that branch. However, for the very _first_ commit, whatever branch we push to GitHub becomes the 'default' one.
+3. Sync the starter code and push it to your team's repository:
+
+   ```sh
+   git status
+   # verify you are on main and it is empty.
+   git fetch upstream
+   git pull upstream main
+   git push origin main
+   ```
+
+   _Ideally_, we'd make a separate branch, then a pull request, then merge that branch. However, for the very _first_ commit, whatever branch we push to GitHub becomes the 'default' one.
+
+**Note:** It is best practice for everyone on the team to have an upstream remote. However, only one team member needs to do the first push to main. Once your team repo is setup, you should all work from there.
 
 ## Commit frequently (For future reference)
 
@@ -97,7 +101,7 @@ Protocols vary from team to team, but in general, it is good practice to have at
 
 ActionMap makes use of quite a bit of JavaScript. While you won't be writing much JS, we do need to make sure our system can complie and execute JavaScript.
 
-The Codio stack for this assignment comes with the following already installed, but if you're not using Codio, you will need to install these yourself:
+The Codio stack for this assignment and the starter repo's dev container (`.devcontainer/`, which GitHub Codespaces uses) both come with the following already installed. If you are working on your own machine, you will need to install these yourself:
 
 * nodejs (version 22 or higher)
   * `node` is a server-side JavaScript environment.
@@ -114,14 +118,14 @@ The Codio stack for this assignment comes with the following already installed, 
 Now you can install the gems, and as usual, for local development, we recommend you skip installing `production` dependencies:
 
 ```sh
-cd actionmap
+cd fa26-team-XX-chip-10.5 # or wherever you cloned the repo
 bundle config set without production
 bundle install
 ```
 
-If not using Codio, this step may take a while since some of the gems include Ruby extensions written in C that must be compiled as they are installed.
+If you're not using Codio or the dev container, this step may take a while since some of the gems include Ruby extensions written in C that must be compiled as they are installed.
 
-_Note:_ Because there are gems which use native compiled code, you may need additional build tools installed, like `cmake`. In Codio, these utilities should come preinstalled in your container. If you're working on your own system, you may need to install these tools.
+_Note:_ Because there are gems which use native compiled code, you may need additional build tools installed, like `cmake`. In Codio and in the dev container, these utilities come preinstalled. If you're working on your own system, you may need to install these tools.
 
 Some dependencies for both Debian (Ubuntu), and macOS:
 
@@ -137,7 +141,7 @@ If you receive an installation error during `bundle install`, read the _entire_ 
 In the `package.json`, ensure you have a minimum version of node specified.
 
 ```
-  "node": "> 20.x",
+  "node": ">= 22",
 ```
 
 Next we install the JavaScript libraries used by Node. Node projects have a `package.json` file that is analogous to the `Gemfile`, and running `npm` produces `package-lock.json`, analogous to `Gemfile.lock`.
@@ -183,7 +187,7 @@ bin/dev
 
 What does this do? Essentially, it just runs `foreman start -f Procfile.dev`.
 
-We've seen a `Procfile` before, which is what Heroku uses to start our application. `foreman` (and similar tools) manage Procfiles locally for us. In this case, our `Procfile.dev` includes **three** different _procs_ (processes). In addition to our standard Rails server, we will use `node` to automatically compile both CSS and JavaScript files in the background.
+A `Procfile` lists commands for starting application processes. `foreman` (and similar tools) manage Procfiles locally for us. In this case, our `Procfile.dev` includes **three** different _procs_ (processes). In addition to our standard Rails server, we will use `node` to automatically compile both CSS and JavaScript files in the background.
 
 ```shell
 foreman start -f Procfile.dev
@@ -195,9 +199,9 @@ A linter is a program that analyzes source code for common errors and conformanc
 
 We have installed three linters in this project.
 
-* [rubocop](https://github.com/rubocop-hq/rubocop) checks Ruby code for common errors and stylistic problems; we provide a default configuration file [.rubocop.yml](../.rubocop.yml) telling it what to check for.
+* [rubocop](https://github.com/rubocop/rubocop) checks Ruby code for common errors and stylistic problems; we provide a default configuration file [.rubocop.yml](../.rubocop.yml) telling it what to check for.
 * [eslint](https://eslint.org/) similarly uses [.eslintrc.js](../.eslintrc.js) to check for common errors and stylistic problems in JavaScript.
-* Finally, [haml-lint](https://github.com/sds/haml-lint) finds potential problems with [Haml](haml.info), a very compact markup language that generates HTML. This project uses `html.haml` files in `app/views` rather than `.html.erb`, because Haml is supported by more programming languages (including Java, JavaScript and PHP) and frameworks, whereas `.erb` is specific to Ruby. This makes it easier for non-Ruby developers to work with the codebase. [.haml-lint.yml](../.haml-lint.yml) is its configuration file.
+* Finally, [haml-lint](https://github.com/sds/haml-lint) finds potential problems with [Haml](https://haml.info), a very compact markup language that generates HTML. This project uses `html.haml` files in `app/views` rather than `.html.erb`, because Haml is supported by more programming languages (including Java, JavaScript and PHP) and frameworks, whereas `.erb` is specific to Ruby. This makes it easier for non-Ruby developers to work with the codebase. [.haml-lint.yml](../.haml-lint.yml) is its configuration file.
 
 You can manually run these linters:
 
@@ -206,8 +210,6 @@ bundle exec rubocop
 npm run lint
 bundle exec haml-lint
 ```
-
-<!-- Remember that, if you open a new terminal, you may need to rerun `nvm use 13` in the new terminal so that the correct node version is used. -->
 
 If you add a `-a` option to `rubocop`, or `haml-lint` or run `lint:fix` instead of `lint`, those linters will automatically fix common errors for you.
 
@@ -219,10 +221,10 @@ npm run lint:fix
 
 (For `npm run`, note that in [package.json](../package.json) you can see that `lint` and `lint:fix` are entries in JSON path `$.scripts.lint` and `$.scripts.lint:fix` that invoke our "vendored" install of `eslint`, the actual underlying program.)
 
-We have included tests that will automatically run the linter checks in [spec/linters](../spec/linters) and in the GitHub Actions workflow that runs on each push.
+We have included tests that will automatically run the linter checks in [spec/linters](../spec/linters) and in the GitHub Actions `Code Linters` workflow (`.github/workflows/linters.yml`) that runs on each pull request.
 
 The next steps involve creating credentials and setting up CI and issues, which you should do as a team.
 
 ---
 
-[← Intro](01-0-Intro.md) | [Contents](README.md) | [Iter 0: Credentials Management, CI, and Issue Tracking →](03-2-Iter-0--Credentials-Management--CI--and-Issue-Tracking.md)
+[← Overview and Grading](02-Overview-and-Grading.md) | [Contents](README.md) | [Iter 0: Credentials Management, CI, and Issue Tracking →](04-Iter-0--Credentials-Management--CI--and-Issue-Tracking.md)
