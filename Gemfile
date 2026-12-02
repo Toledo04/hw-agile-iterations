@@ -8,9 +8,9 @@ source 'https://rubygems.org'
 ruby '>= 3.3.8' # Minimum; .ruby-version names the version we build against.
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2'
+gem 'rails', '~> 7.2.4'
 # Use Puma as the app server
-gem 'puma', '~> 6.x'
+gem 'puma', '>= 8.0.2'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '>= 1.1.0', require: false
@@ -85,6 +85,7 @@ group :development, :test do
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
   gem 'rspec-rails'
+  gem 'webmock' # stub external APIs (Currents, congress.gov) in specs
   gem "selenium-webdriver"
 
   # Linting Utilities

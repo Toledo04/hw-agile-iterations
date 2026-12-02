@@ -1,6 +1,6 @@
 # Iteration 1: Spec and Deliverables
 
-# Milestone 1: Implement a couple of new features
+# Iteration 1: Implement a couple of new features
 
 ## App Overview
 
@@ -10,7 +10,7 @@ ActionMap's goal is to be an integrated, seamless, and shareable platform that m
 
 To render the maps, this project uses a combination of JavaScript and [Topojson](https://github.com/topojson/topojson-specification), a compact alternative to [GeoJSON](https://tools.ietf.org/html/rfc7946). These file formats are both used to represent simple geographical features.
 
-You will find prebuilt Topojson files in `assets/topojson`, but we need the JavaScript `d3.js` library to render the maps as SVG images. This library is fetched using `npm` from `npmjs.com`, the package manager for JavaScript code. In addition, we use the `jsbundling-rails` gem (which wraps the Webpack front-end build tool) to compile JavaScript its dependencies. You will find the compiled JavaScript that renders the browser in `app/assets/builds/`. Why do we 'compile' our JavaScript code? This helps us create modular files which are less likely to have dependency conflicts. Combining dependencies into fewer total files also helps us manage the total number of individual requests made to load a page, which improves performance.
+You will find prebuilt Topojson files in `app/assets/topojson`, but we need the JavaScript `d3.js` library to render the maps as SVG images. This library is fetched using `npm` from `npmjs.com`, the package manager for JavaScript code. In addition, we use the `jsbundling-rails` gem (which wraps the Webpack front-end build tool) to compile JavaScript its dependencies. You will find the compiled JavaScript that renders the browser in `app/assets/builds/`. Why do we 'compile' our JavaScript code? This helps us create modular files which are less likely to have dependency conflicts. Combining dependencies into fewer total files also helps us manage the total number of individual requests made to load a page, which improves performance.
 
 We also use JQuery to listen and react to DOM events eg. when a form value changes. Open the `/events` path on your browser and assess how the `Filter By` form works. What JavaScript file handles the changes in the form?
 
@@ -52,22 +52,22 @@ _OCDID_ is an ['Open Civic Division ID'](https://github.com/opencivicdata/ocd-di
  * Write a characterization test to encapsulate your understanding, and modify the code to allow the test to pass. (Remember Red->Green->Refactor; your test should fail before you implement a fix).
  * Consider what unique ids are returned from the API that will help us with avoiding duplicate data?
 
-After completing this step, you may want to purge and re-initialize your database (why?), both locally and on Heroku.
+After completing this step, you may want to purge and re-initialize your database (why?), both locally and on your deployment platform.
 
-Here's a recommended set of actions, but you should make sure you understand what each line does before continuing.
+For your local database, the following commands start over from the schema and seeds. Make sure you understand what each line does before continuing.
 
 What does `db:prepare` do? Consult the [Rails docs][db_prepare].
 
-[db_prepare]: https://guides.rubyonrails.org/active_record_migrations.html#setting-up-the-database
+[db_prepare]: https://guides.rubyonrails.org/active_record_migrations.html#preparing-the-database
 
 ```bash
 bundle exec rails db:drop
 bundle exec rails db:prepare
 ```
 
-On Heroku, you may find it easier to simply replace your database instance. Heroku and Rails make it difficult to `drop` an active production database, and for good reason!
+**Communicate with your team before making disruptive changes to a deployed database.** A database reset deletes its data. Use your platform's database management tools if a reset is needed; the local commands above are not deployment instructions. On Render, the build script prepares a new database automatically. Do not add a recurring database reset to that script.
 
-**Be sure to communicate with your team before making disruptive data changes on Heroku.**
+For courses using **Heroku**, you may find it easier to replace the database instance. Heroku and Rails make it difficult to `drop` an active production database, and for good reason. The following commands apply only to Heroku:
 
 ```bash
 heroku addons:destroy heroku-postgresql -a <YOUR_APP_NAME>
@@ -124,7 +124,7 @@ Web accessibility ensures all users, including those with disabilities, can effe
 
 ### Testing with Axe
 
-This project uses [axe-core](https://github.com/dequelabs/axe-core) for automated accessibility testing. The `be axe clean` step in Cucumber verifies that the current page meets WCAG 2.0 Level A and AA standards by checking for common accessibility issues like missing alt text, improper heading structure, and insufficient color contrast.
+This project uses [axe-core](https://github.com/dequelabs/axe-core) for automated accessibility testing. The `be axe clean` step in Cucumber runs axe-core's default rules (WCAG 2.x Level A and AA plus best practices) by checking for common accessibility issues like missing alt text, improper heading structure, and insufficient color contrast.
 
 **TASK 1.4**: Add accessibility tests for at least two different routes:
 
@@ -155,7 +155,7 @@ bundle exec cucumber -p a11y
   - Missing page landmarks
 
 ### Additional Resources
-- [axe DevTools Chrome Extension](https://chrome.google.com/webstore/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd) - Manual testing during development
+- [axe DevTools Chrome Extension](https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd) - Manual testing during development
 - [WebAIM Guidelines](https://webaim.org/) - Comprehensive accessibility documentation
 
 ## Iteration 1, Part 5: Improving Coverage
@@ -164,20 +164,12 @@ bundle exec cucumber -p a11y
 **TASK 1.5**: Ensure test coverage exceed 50% across all files in the `app/` directory.
 The started code should have come with around 20% test coverage. Depending on how much code you'd added, you should be well on your way to dramatically improving test coverage.
 
-You can use `simplecov` locally to see your coverage. SimpleCov is already enabled in the project for RSpec and Cucumber tests, but you need to instruct SimpleCov to ignore the `lib/` folder, which contains library code that isn't your responsibility to cover.
+You can use `simplecov` locally to see your coverage. SimpleCov is already enabled in the project for RSpec and Cucumber tests; its shared settings live in `.simplecov` at the root of the repo (`spec/rails_helper.rb` and `features/support/env.rb` only name their runs). You need to instruct SimpleCov to ignore the `lib/` folder, which contains library code that isn't your responsibility to cover.
 
-In `features/support/env.rb` and `spec/rails_helper.rb`, change:
-
-```ruby
-SimpleCov.start 'rails'
-```
-
-to:
+In `.simplecov`, inside the `SimpleCov.configure do ... end` block, add:
 
 ```ruby
-SimpleCov.start 'rails' do
-  add_filter 'lib'
-end
+  skip 'lib'
 ```
 
 Then run all your RSpec and Cucumber tests:
@@ -193,7 +185,7 @@ Finally, open `coverage/index.html` and look for the percentage next to "All Fil
 
 ## Iteration 1 Deliverables
 
-Woo! You made it, hope you are enjoying the ride so far. Please check your course's webpage for information on your deliverables.
+Woo! You made it, hope you are enjoying the ride so far. The four Gradescope deliverables (planning meeting; code; video, links, and assessment; retrospective) and how they are graded are on the [Overview and Grading](02-Overview-and-Grading.md) page; check your course's calendar for the due dates.
 
 For each iteration you should have:
 
@@ -205,4 +197,4 @@ For each iteration you should have:
 
 ---
 
-[← Iter 1: Iteration Instructions](04-3-Iter-1--Iteration-Instructions.md) | [Contents](README.md) | [Iteration 2: Spec and Deliverables →](06-5-Iteration-2--Spec-and-Deliverables.md)
+[← Iter 1: Iteration Instructions](05-Iter-1--Iteration-Instructions.md) | [Contents](README.md) | [Iteration 2: Spec and Deliverables →](07-Iteration-2--Spec-and-Deliverables.md)

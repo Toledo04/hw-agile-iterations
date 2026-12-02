@@ -3,6 +3,11 @@
 This README simply links to the instructions for this assignment.
 Review the [main `README`](../README.md) before following these in order.
 
+> **Fall 2026:** follow the three-iteration instructions in
+> [`instructions/README.md`](../instructions/README.md) instead, including
+> [Iteration 3](../instructions/08-Iteration-3--Spec-and-Deliverables.md).
+> The pages below are the earlier, two-iteration edition.
+
 1. [Intro](0-Intro-23fe.md)
 1. [Iter 0: Getting Started](1-Iter-0--Getting-Started-a6c3.md)
 1. [Iter 0: Credentials Management CI and Issue Tracking](2-Iter-0--Credentials-Management--CI--and-Issue-Tracking-6b75.md)

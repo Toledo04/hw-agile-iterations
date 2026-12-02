@@ -1,4 +1,4 @@
-# inherit_from: .rubocop_todo.yml
+inherit_from: .rubocop_todo.yml
 
 # This file defines all the linter rules for the project.
 # See the list of the rules which are called "cops"

@@ -2,8 +2,6 @@
 
 # CHIP 10.5: Agile Iterations
 
-> **Note:** In CS169A Fall 2026 you should be using the Fall 2026 updates: <https://cs169.org/chips/10.5-2026/>
-
 Welcome to CHIP 10.5!
 
 The goal of this assignment is to experience a small-scale version of real agile software development as it is typically practiced in industry. In particular:
@@ -16,24 +14,26 @@ The goal of this assignment is to experience a small-scale version of real agile
 
 * The unit of work will be the user story; the unit of measuring project time will be the iteration; your team's planning will involve delivering one or more stories by the end of each iteration.
 
-In this multi-part assignment you will do some prep work followed by two iterations.
+In this multi-part assignment you will do some prep work followed by three iterations.
 
 **In Iteration 0 (prep work)** you will get the existing app running in each developer's environment and set up the infrastructure for team development (repos, deployment, CI, and so on). The existing codebase is a nontrivial full-stack app called ActionMaps that lets users learn more about their elected and appointed government representatives, learn about political events in their local area, and aggregate, share and view news items in their local area.
 
 **In Iteration 1,** all teams will add the same basic subset of features to the app, using the agile/XP workflow based on user stories, BDD/TDD, and lo-fi mockups. You will continue to improve test coverage and code quality in a 'legacy' code base.
 
-**In Iteration 2,** each team will select a set of additional features to implement.
+**In Iteration 2,** each team will select a set of additional features to implement, built around an external API.
+
+**In Iteration 3,** each team will extend the feature it chose in Iteration 2, deliver one story of its own choosing, and bring the app to release quality: no regressions, accessibility checks on every page you added, and high test coverage.
 
 **NOTE.** It is very hard for us to prove that you followed BDD/TDD and the agile/XP workflow in developing the app. However, if you try to code the way you always have, we guarantee two bad things will happen. First, you will run into trouble when you try to coordinate the results of teamwork by merging code. Second, you will completely miss the experience of how software is developed in real agile teams, which is largely the point of the class, and you won't be in a great position during interviews to talk about your views on agile. In working on this assignment, _the process is as important as the end product._
 
 ## The App and the Project
 
-A major difference between this project and earlier CHIPS is that there will be very little hand-holding. We’ll start you off with some legacy code, which will be a basic Rails app with a few models already implemented. The app uses an external API (Google Civic Information), JavaScript code to render the maps, and an asset pipeline (Webpacker) that manages all the front-end files.
+A major difference between this project and earlier CHIPS is that there will be very little hand-holding. We’ll start you off with some legacy code, which will be a basic Rails app with a few models already implemented. The app uses an external API (Geocodio), JavaScript code to render the maps, and a front-end build (`jsbundling-rails` and `cssbundling-rails`, driving webpack and Sass through `npm`) that compiles all the JavaScript and CSS.
 
 Another important part: testing! Throughout this whole project, you’ll be expected to add tests where you see fit, leveraging both BDD with Cucumber and Capybara, as well as TDD with RSpec. When it comes to stubbing external APIs (a big portion of this project), we’ll give you some extra tips on how to do so.
 
-Navigate to the next page to get started with Iteration 0 and setup!
+The next page summarizes what you hand in at the end of each iteration and how it is graded. After that, get started with Iteration 0 and setup!
 
 ---
 
-[Contents](README.md) | [Iter 0: Getting Started →](02-1-Iter-0--Getting-Started.md)
+[Contents](README.md) | [Overview and Grading →](02-Overview-and-Grading.md)
