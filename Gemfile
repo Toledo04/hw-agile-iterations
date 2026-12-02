@@ -53,7 +53,7 @@ gem 'geocodio-gem'
 gem 'geocodio'
 
 gem 'faraday-follow_redirects'
-gem 'json'
+gem 'json', '< 3'
 
 # Use ActiveStorage variant
 # gem 'mini_magick', '~> 4.8'
