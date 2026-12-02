@@ -1,8 +1,10 @@
-# CHIPS 10.5
+# 10.5 CHIPS: Agile Iterations (2026)
 
-1. [Intro](01-0-Intro.md)
-2. [Iter 0: Getting Started](02-1-Iter-0--Getting-Started.md)
-3. [Iter 0: Credentials Management, CI, and Issue Tracking](03-2-Iter-0--Credentials-Management--CI--and-Issue-Tracking.md)
-4. [Iter 1: Iteration Instructions](04-3-Iter-1--Iteration-Instructions.md)
-5. [Iteration 1: Spec and Deliverables](05-4-Iteration-1--Spec-and-Deliverables.md)
-6. [Iteration 2: Spec and Deliverables](06-5-Iteration-2--Spec-and-Deliverables.md)
+1. [Intro](01-Intro.md)
+2. [Overview and Grading](02-Overview-and-Grading.md)
+3. [Iter 0: Getting Started](03-Iter-0--Getting-Started.md)
+4. [Iter 0: Credentials Management, CI, and Issue Tracking](04-Iter-0--Credentials-Management--CI--and-Issue-Tracking.md)
+5. [Iter 1: Iteration Instructions](05-Iter-1--Iteration-Instructions.md)
+6. [Iteration 1: Spec and Deliverables](06-Iteration-1--Spec-and-Deliverables.md)
+7. [Iteration 2: Spec and Deliverables](07-Iteration-2--Spec-and-Deliverables.md)
+8. [Iteration 3: Spec and Deliverables](08-Iteration-3--Spec-and-Deliverables.md)
