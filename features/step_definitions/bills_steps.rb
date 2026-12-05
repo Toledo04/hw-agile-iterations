@@ -2,6 +2,11 @@
 
 require 'cucumber/rspec/doubles'
 
+Given('a bill titled {string} is saved') do |title|
+  Bill.create!(title: title, congress: 118, number: 987, original_chamber: 'House',
+               bill_type: 'hr', summary: 'A saved bill summary.')
+end
+
 Given(/^congress.gov returns a bill titled "([^"]*)"$/) do |title|
   bill = { 'type'          => 'HR',
            'number'        => '1',

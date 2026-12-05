@@ -6,6 +6,7 @@ class BillsController < ApplicationController
 
   def index
     @bill_types = BILL_TYPES
+    @saved_bills = Bill.order(created_at: :desc, id: :desc)
     @congress = params[:congress].presence
     @bill_type = params[:bill_type].presence
     @bills = []

@@ -21,6 +21,31 @@ describe BillsController do
   end
 
   describe 'GET index' do
+    context 'with saved bills' do
+      render_views
+
+      before do
+        @saved_bill = Bill.create!(title: 'Saved local bill', congress: 118, number: 987,
+                                   original_chamber: 'House', bill_type: 'hr', summary: 'Summary')
+      end
+
+      it 'shows saved bills and their links alongside search results' do
+        get :index
+        expect(response.body).to include('Saved local bill', bill_path(@saved_bill), 'View', 'A test bill')
+      end
+
+      it 'shows saved bills when the search is invalid' do
+        get :index, params: { bill_type: 'hr' }
+        expect(response.body).to include('Saved local bill', bill_path(@saved_bill), 'congress number')
+      end
+
+      it 'shows saved bills when the API fails' do
+        allow(client).to receive(:get).and_raise(Congress::Error, 'Unavailable')
+        get :index
+        expect(response.body).to include('Saved local bill', bill_path(@saved_bill), 'Unavailable')
+      end
+    end
+
     it 'returns a successful response' do
       get :index
       expect(response).to be_successful

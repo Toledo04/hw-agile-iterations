@@ -1,3 +1,4 @@
+@bills
 Feature: Bills page
   So that I can look up bills in Congress,
   I want to search congress.gov for bills from a Bills page.
@@ -48,3 +49,17 @@ Scenario: Saved bills can be found later
   And I press "Save"
   And I follow "Saved bills"
   Then I should see "Clean Water Act"
+
+Scenario: Saved bills appear alongside search results
+  Given a bill titled "Saved local bill" is saved
+  When I visit the bills page
+  Then I should see "Clean Water Act"
+  And I should see "Saved local bill"
+  When I follow "View"
+  Then I should see "Saved local bill"
+
+@a11y
+Scenario: The bills page with saved bills is accessible
+  Given a bill titled "Saved local bill" is saved
+  When I visit the bills page
+  Then the page should be axe clean

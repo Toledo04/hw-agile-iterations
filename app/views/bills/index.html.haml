@@ -17,6 +17,18 @@
       = f.submit 'Search', name: nil, class: 'btn btn-primary'
       = link_to 'Saved bills', saved_bills_path, class: 'btn btn-primary ms-2'
 
+  %section.mb-4{ 'aria-labelledby': 'saved-bills-heading' }
+    %h2#saved-bills-heading Saved bills
+    - if @saved_bills.any?
+      %ul.list-group
+        - @saved_bills.each do |bill|
+          %li.list-group-item.d-flex.align-items-center.gap-3
+            %span #{bill.bill_type.upcase} #{bill.number} — #{bill.title} (Congress #{bill.congress})
+            = link_to 'View', bill_path(bill), class: 'btn btn-sm btn-outline-primary',
+              'aria-label': "View #{bill.title}"
+    - else
+      %p No bills have been saved yet.
+
   - if @error
     .alert.alert-danger{ role: 'alert' }= @error
 
