@@ -42,6 +42,13 @@ Scenario: Saving a bill shows its saved details
   And I should see "Clean Water Act"
   And I should see "A test bill summary."
 
+Scenario: Saving a bill links its sponsor and cosponsor
+  Given congress.gov provides details and a summary for the bill
+  And the bill has a sponsor and cosponsor matching saved representatives
+  When I visit the bills page
+  And I press "Save"
+  Then the saved bill should be linked to both representatives
+
 Scenario: Saved bills can be found later
   Given congress.gov provides details and a summary for the bill
   When I visit the bills page

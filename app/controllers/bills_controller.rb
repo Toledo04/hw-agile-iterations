@@ -60,11 +60,36 @@ class BillsController < ApplicationController
     return if summary.blank?
 
     bill_data = details['bill'] || {}
-    Bill.new(
+    bill = Bill.new(
       title: bill_data['title'], congress: bill_data['congress'], number: bill_data['number'],
       original_chamber: bill_data['originChamber'], bill_type: bill_data['type'].to_s.downcase,
       summary: summary
     )
+    bill.representatives = match_sponsors(bill_data, selected_bill)
+    bill
+  end
+
+  def match_sponsors(bill_data, selected_bill)
+    sponsors = Array(bill_data['sponsors']) + cosponsors_for(selected_bill)
+    sponsors.filter_map { |sponsor| SponsorMatcher.match(sponsor) }.uniq
+  end
+
+  def cosponsors_for(selected_bill)
+    offset = 0
+    sponsors = []
+    loop do
+      response = congress_client.bill_cosponsors(congress: selected_bill[:congress],
+                                                 bill_type: selected_bill[:bill_type].downcase,
+                                                 bill_number: selected_bill[:number], offset: offset)
+      page = response['cosponsors']
+      raise Congress::Error, 'Invalid cosponsor response' unless page.is_a?(Array)
+
+      sponsors.concat(page.reject { |sponsor| sponsor['sponsorshipWithdrawnDate'].present? })
+      break if page.size < 250
+
+      offset += page.size
+    end
+    sponsors
   end
 
   def redirect_to_bill_search(selected_bill, alert=nil)

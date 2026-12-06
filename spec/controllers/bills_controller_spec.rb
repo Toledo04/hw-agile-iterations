@@ -76,6 +76,60 @@ describe BillsController do
   describe 'POST create' do
     before do
       allow(client).to receive_messages(bill_detail: bill_details, bill_summaries: bill_summaries)
+      allow(client).to receive(:bill_cosponsors).and_return({ 'cosponsors' => [] })
+    end
+
+    it 'links matching sponsors and cosponsors when saving' do
+      sponsor, cosponsor = stub_matching_sponsors
+      submit_bill
+      expect(Bill.last.representatives).to contain_exactly(sponsor, cosponsor)
+    end
+
+    def stub_matching_sponsors
+      sponsor = Representative.create!(name: 'Alice Smith', bioguide_id: 'S001234')
+      cosponsor = Representative.create!(name: 'Robert Jones')
+      bill_details['bill']['sponsors'] = [{ 'bioguideId' => 'S001234' }]
+      allow(client).to receive(:bill_cosponsors).and_return(
+        'cosponsors' => [{ 'firstName' => 'Robert', 'lastName' => 'Jones' }]
+      )
+      [sponsor, cosponsor]
+    end
+
+    it 'does not save a bill if the cosponsor lookup fails' do
+      allow(client).to receive(:bill_cosponsors).and_raise(Congress::Error, 'Unavailable')
+      expect { submit_bill }.not_to change(Bill, :count)
+      expect_search_redirect('Unavailable')
+    end
+
+    it 'loads later pages of cosponsors' do
+      rep = Representative.create!(name: 'Robert Jones')
+      stub_cosponsor_pages
+      submit_bill
+      expect(Bill.last.representatives).to contain_exactly(rep)
+      expect(client).to have_received(:bill_cosponsors).with(hash_including(offset: 250))
+    end
+
+    it 'does not link withdrawn cosponsors or duplicate matches' do
+      rep = Representative.create!(name: 'Robert Jones')
+      Representative.create!(name: 'Alice Smith')
+      stub_duplicate_and_withdrawn_cosponsors
+      submit_bill
+      expect(Bill.last.representatives).to contain_exactly(rep)
+    end
+
+    def stub_cosponsor_pages
+      allow(client).to receive(:bill_cosponsors).and_return(
+        { 'cosponsors' => Array.new(250) { {} } },
+        { 'cosponsors' => [{ 'firstName' => 'Robert', 'lastName' => 'Jones' }] }
+      )
+    end
+
+    def stub_duplicate_and_withdrawn_cosponsors
+      person = { 'firstName' => 'Robert', 'lastName' => 'Jones' }
+      allow(client).to receive(:bill_cosponsors).and_return(
+        'cosponsors' => [person, person, { 'firstName' => 'Alice', 'lastName' => 'Smith',
+                                          'sponsorshipWithdrawnDate' => '2025-01-01' }]
+      )
     end
 
     it 'saves the bill and its API summary, then redirects to the bill page' do

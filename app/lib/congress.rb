@@ -96,6 +96,10 @@ module Congress
       Response.new(self, "bill/#{congress}/#{bill_type}/#{bill_number}/summaries").get
     end
 
+    def bill_cosponsors(congress:, bill_type:, bill_number:, offset: 0)
+      get("bill/#{congress}/#{bill_type}/#{bill_number}/cosponsors", limit: 250, offset: offset)
+    end
+
     def amendments(congress:, bill_type:, bill_number:)
       Response.new(self, "bill/#{congress}/#{bill_type}/#{bill_number}/amendments")
     end

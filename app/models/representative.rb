@@ -72,7 +72,8 @@ class Representative < ApplicationRecord
       photo_url: official.dig('bio', 'photo_url'),
       website_url: official.dig('contact', 'url'),
       phone_number: official.dig('contact', 'phone'),
-      party: official.dig('bio', 'party')
+      party: official.dig('bio', 'party'),
+      bioguide_id: official.dig('references', 'bioguide_id').presence || bioguide_id
     )
     self
   end

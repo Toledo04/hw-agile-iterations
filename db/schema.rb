@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_06_062740) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_06_220000) do
   create_table "bill_sponsorships", force: :cascade do |t|
     t.integer "bill_id", null: false
     t.integer "representative_id", null: false
@@ -76,6 +76,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_06_062740) do
     t.string "website_url"
     t.string "phone_number"
     t.string "party"
+    t.string "bioguide_id"
+    t.index ["bioguide_id"], name: "index_representatives_on_bioguide_id"
   end
 
   create_table "states", force: :cascade do |t|
