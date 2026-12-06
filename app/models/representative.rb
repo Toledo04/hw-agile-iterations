@@ -18,6 +18,8 @@
 #
 class Representative < ApplicationRecord
   has_many :news_items, dependent: :delete_all
+  has_many :bill_sponsorships, dependent: :destroy
+  has_many :bills, through: :bill_sponsorships
 
   # Review the Geocodio docs
   # https://www.geocod.io/docs/#congressional-districts

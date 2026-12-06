@@ -19,6 +19,9 @@
 #  index_bills_on_congress_and_bill_type_and_number  (congress,bill_type,number) UNIQUE
 #
 class Bill < ApplicationRecord
+  has_many :bill_sponsorships, dependent: :destroy
+  has_many :representatives, through: :bill_sponsorships
+
   validates :title, :congress, :number, :original_chamber, :bill_type, :summary, presence: true
   validates :number, uniqueness: { scope: %i[congress bill_type] }
 end
