@@ -32,6 +32,28 @@ describe Bill do
     }
   end
 
+  describe 'sponsoring representatives' do
+    let(:bill) { described_class.create!(attributes) }
+    let(:first_rep) { Representative.create!(name: 'First Representative') }
+    let(:second_rep) { Representative.create!(name: 'Second Representative') }
+
+    it 'allows a bill to have multiple representatives' do
+      bill.representatives << [first_rep, second_rep]
+      expect(bill.reload.representatives).to contain_exactly(first_rep, second_rep)
+    end
+
+    it 'allows a representative to sponsor multiple bills' do
+      second_bill = described_class.create!(attributes.merge(number: 456))
+      first_rep.bills << [bill, second_bill]
+      expect(first_rep.reload.bills).to contain_exactly(bill, second_bill)
+    end
+
+    it 'makes the association accessible from both models' do
+      bill.representatives << first_rep
+      expect(first_rep.reload.bills).to include(bill)
+    end
+  end
+
   it 'saves the bill details' do
     bill = described_class.create!(attributes)
 
